@@ -1,0 +1,152 @@
+name: Build & Release Module ZIP
+
+on:
+  push:
+    branches:
+      - main
+    tags:
+      - "v*"
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: "Optional existing or new release tag (e.g. v1.3.2) to attach the built ZIP to"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: Validate & Package BakaSU Module
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate scripts, line endings, and self-contained WebUI
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq && sudo apt-get install -y -qq dash >/dev/null
+
+          for f in *.sh bin/*.sh; do
+            [ -f "$f" ] || continue
+            echo "Checking syntax: $f"
+            dash -n "$f"
+            bash -n "$f"
+          done
+
+          # Ensure Unix LF-only line endings on module files
+          if grep -rn $'\r' --exclude-dir=.git --exclude-dir=.github .; then
+            echo "::error::Found CRLF line endings in module files"
+            exit 1
+          fi
+
+          # Prevent render-blocking external/virtual assets from breaking BakaSU WebUI
+          if grep -Eq '<link|@import|<script[^>]+src=' webroot/index.html; then
+            echo "::error::External asset reference detected in webroot/index.html"
+            exit 1
+          fi
+
+          grep -q '^id=' module.prop
+          grep -q '^version=' module.prop
+          grep -q '^versionCode=' module.prop
+          echo "All module validation checks passed."
+
+      - name: Package flashable module ZIP
+        id: pkg
+        run: |
+          set -euo pipefail
+          MOD_ID="$(sed -n 's/^id=//p' module.prop | head -n1 | tr -d '\r\n')"
+          MOD_VER="$(sed -n 's/^version=//p' module.prop | head -n1 | tr -d '\r\n')"
+
+          if [[ "${GITHUB_REF_TYPE:-}" == "tag" ]]; then
+            ZIP_VER="${GITHUB_REF_NAME}"
+          elif [[ -n "${{ inputs.release_tag }}" ]]; then
+            ZIP_VER="${{ inputs.release_tag }}"
+          else
+            ZIP_VER="${MOD_VER}"
+          fi
+
+          mkdir -p dist
+          ZIP_NAME="${MOD_ID}-${ZIP_VER}.zip"
+          ZIP_PATH="dist/${ZIP_NAME}"
+          SHA_PATH="${ZIP_PATH}.sha256"
+
+          python3 - "$ZIP_PATH" <<'PY'
+          import os, stat, sys, zipfile
+
+          out = sys.argv[1]
+          exclude_dirs = {".git", ".github", "dist", "stats", "config"}
+          exclude_files = {".gitignore", ".DS_Store"}
+
+          with zipfile.ZipFile(out, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as zf:
+              for root, dirs, files in os.walk("."):
+                  dirs[:] = sorted(d for d in dirs if d not in exclude_dirs)
+                  files.sort()
+                  for fname in files:
+                      if fname in exclude_files or fname.endswith((".zip", ".sha256")):
+                          continue
+                      full = os.path.join(root, fname)
+                      rel = os.path.relpath(full, ".")
+                      st = os.stat(full)
+                      mode = 0o755 if rel.endswith(".sh") else 0o644
+                      zi = zipfile.ZipInfo(rel)
+                      zi.compress_type = zipfile.ZIP_DEFLATED
+                      zi.external_attr = (stat.S_IFREG | mode) << 16
+                      with open(full, "rb") as f:
+                          zf.writestr(zi, f.read())
+
+          print(f"Created {out}")
+          PY
+
+          (cd dist && sha256sum "${ZIP_NAME}" > "${ZIP_NAME}.sha256")
+          SHA256="$(awk '{print $1}' "${SHA_PATH}")"
+
+          echo "zip_name=${ZIP_NAME}" >> "$GITHUB_OUTPUT"
+          echo "zip_path=${ZIP_PATH}" >> "$GITHUB_OUTPUT"
+          echo "sha_path=${SHA_PATH}" >> "$GITHUB_OUTPUT"
+          echo "sha256=${SHA256}" >> "$GITHUB_OUTPUT"
+          echo "version=${ZIP_VER}" >> "$GITHUB_OUTPUT"
+
+          echo "--- Archive contents ---"
+          unzip -l "${ZIP_PATH}"
+          echo "SHA-256: ${SHA256}"
+
+      - name: Upload workflow build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.pkg.outputs.zip_name }}
+          path: |
+            ${{ steps.pkg.outputs.zip_path }}
+            ${{ steps.pkg.outputs.sha_path }}
+          if-no-files-found: error
+
+      - name: Publish or update GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v') || (github.event_name == 'workflow_dispatch' && inputs.release_tag != '')
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          TAG="${{ steps.pkg.outputs.version }}"
+          ZIP_PATH="${{ steps.pkg.outputs.zip_path }}"
+          SHA_PATH="${{ steps.pkg.outputs.sha_path }}"
+          ZIP_NAME="${{ steps.pkg.outputs.zip_name }}"
+          SHA256="${{ steps.pkg.outputs.sha256 }}"
+
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "Release $TAG exists; uploading/updating assets..."
+            gh release upload "$TAG" "$ZIP_PATH" "$SHA_PATH" --clobber
+          else
+            echo "Creating new release $TAG..."
+            gh release create "$TAG" "$ZIP_PATH" "$SHA_PATH" \
+              --title "${TAG} — Pixel 11 Pro Fold (yogi) Touch Sensitivity Fix" \
+              --notes "Automated BakaSU / KernelSU module build for \`${TAG}\`.
+
+**SHA-256 (\`${ZIP_NAME}\`):** \`${SHA256}\`" \
+              --generate-notes
+          fi

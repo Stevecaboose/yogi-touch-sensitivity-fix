@@ -1,5 +1,7 @@
 # Runtime / persisted module state (never commit)
 stats/
 config/
+dist/
 *.zip
+*.sha256
 .DS_Store
