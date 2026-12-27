@@ -1,6 +1,6 @@
 id=yogi_touch_sensitivity_fix
 name=Pixel 11 Pro Fold Touch Sensitivity Fix
-version=v1.3.2
-versionCode=132
+version=v1.3.3
+versionCode=133
 author=Stevecaboose
 description=Re-applies cover display Screen protector mode (gti.1) after wake, fold transitions, and reboot on Pixel 11 Pro Fold (yogi).

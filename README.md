@@ -1,5 +1,7 @@
 # Pixel 11 Pro Fold (`yogi`) Touch Sensitivity Fix — BakaSU Module
 
+**Author:** Stevecaboose
+
 Fixes the upstream Pixel 11 Pro Fold (`yogi`) cover-display touch sensitivity regression ([Google Issue Tracker #553380906](https://issuetracker.google.com/issues/553380906)) where enabling **Settings -> Display -> Touch sensitivity -> Screen protector mode** silently resets in the `gti.1` touch driver after cover-display sleep/wake, fold transitions, or reboot.
 
 ## How It Works
@@ -33,7 +35,7 @@ Tap **Open** (WebUI) on the module card in BakaSU Manager to inspect live root-f
 
 ## Installation
 
-1. Copy `yogi_touch_sensitivity_fix-v1.3.2.zip` to your Pixel 11 Pro Fold.
+1. Copy `yogi_touch_sensitivity_fix-v1.3.3.zip` to your Pixel 11 Pro Fold.
 2. Open **BakaSU Manager** -> **Modules** -> **Install from storage** -> select the ZIP.
 3. If your BakaSU build supports hot install, the daemon and WebUI activate immediately (otherwise reboot once). Existing lifetime statistics and configuration are preserved across upgrades.
 4. Ensure **Settings -> Display -> Touch sensitivity -> Screen protector mode** is turned **On**, or enable **Always Force ON** in the module WebUI.

@@ -5,6 +5,7 @@ SYSFS_NODE="/sys/devices/virtual/goog_touch_interface/gti.1/screen_protector_mod
 
 ui_print "**************************************************"
 ui_print "  Pixel 11 Pro Fold (yogi) Touch Sensitivity Fix  "
+ui_print "  Author: Stevecaboose                            "
 ui_print "  Upstream Bug: issuetracker.google.com/553380906 "
 ui_print "**************************************************"
 
