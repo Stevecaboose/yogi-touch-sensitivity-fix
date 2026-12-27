@@ -143,10 +143,9 @@ jobs:
             gh release upload "$TAG" "$ZIP_PATH" "$SHA_PATH" --clobber
           else
             echo "Creating new release $TAG..."
+            NOTES="$(printf 'Automated BakaSU / KernelSU module build for `%s`.\n\n**SHA-256 (`%s`):** `%s`\n' "$TAG" "$ZIP_NAME" "$SHA256")"
             gh release create "$TAG" "$ZIP_PATH" "$SHA_PATH" \
               --title "${TAG} — Pixel 11 Pro Fold (yogi) Touch Sensitivity Fix" \
-              --notes "Automated BakaSU / KernelSU module build for \`${TAG}\`.
-
-**SHA-256 (\`${ZIP_NAME}\`):** \`${SHA256}\`" \
+              --notes "$NOTES" \
               --generate-notes
           fi
