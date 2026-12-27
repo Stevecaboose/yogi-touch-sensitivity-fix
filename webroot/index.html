@@ -1,0 +1,1701 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Pixel 11 Pro Fold Touch Sensitivity</title>
+<style>
+  :root {
+    --bg: #0f1115;
+    --surface: #171b22;
+    --surface-2: #1f2530;
+    --border: rgba(255, 255, 255, 0.1);
+    --text: #e8edf5;
+    --muted: #9aa5b4;
+    --accent: #6ea8fe;
+    --on-accent: #081529;
+    --ok: #34d399;
+    --ok-bg: rgba(52, 211, 153, 0.14);
+    --warn: #fbbf24;
+    --warn-bg: rgba(251, 191, 36, 0.16);
+    --err: #f87171;
+    --err-bg: rgba(248, 113, 113, 0.16);
+    --info: #60a5fa;
+    --info-bg: rgba(96, 165, 250, 0.15);
+    --purple: #c084fc;
+    --neutral-bg: rgba(148, 163, 184, 0.15);
+    --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Roboto Mono", monospace;
+    --sans: system-ui, -apple-system, "Roboto", "Segoe UI", sans-serif;
+    --inset-top: env(safe-area-inset-top, 0px);
+    --inset-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  @media (prefers-color-scheme: light) {
+    :root {
+      --bg: #f4f6fa;
+      --surface: #ffffff;
+      --surface-2: #edf1f7;
+      --border: rgba(15, 23, 42, 0.1);
+      --text: #111827;
+      --muted: #526071;
+      --accent: #1d4ed8;
+      --on-accent: #ffffff;
+      --ok: #059669;
+      --ok-bg: rgba(5, 150, 105, 0.12);
+      --warn: #b45309;
+      --warn-bg: rgba(217, 119, 6, 0.14);
+      --err: #dc2626;
+      --err-bg: rgba(220, 38, 38, 0.12);
+      --info: #2563eb;
+      --info-bg: rgba(37, 99, 235, 0.12);
+      --purple: #9333ea;
+      --neutral-bg: rgba(100, 116, 139, 0.12);
+    }
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 14px;
+    line-height: 1.45;
+  }
+
+  body {
+    padding: calc(14px + var(--inset-top)) 14px calc(28px + var(--inset-bottom));
+    max-width: 720px;
+    margin: 0 auto;
+  }
+
+  header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+
+  .title-block h1 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  .subtitle {
+    margin-top: 2px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .header-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  button {
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    border-radius: 10px;
+    padding: 8px 12px;
+    cursor: pointer;
+    transition: opacity 0.15s ease, transform 0.1s ease, background 0.15s ease;
+  }
+
+  button:active {
+    transform: scale(0.97);
+  }
+
+  button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  button.primary {
+    background: var(--accent);
+    color: var(--on-accent);
+    border-color: transparent;
+  }
+
+  button.subtle {
+    background: var(--surface-2);
+    font-size: 12px;
+    padding: 6px 10px;
+  }
+
+  button.danger-subtle {
+    background: var(--err-bg);
+    color: var(--err);
+    border-color: rgba(248, 113, 113, 0.3);
+    font-size: 12px;
+    padding: 6px 10px;
+  }
+
+  button.active-toggle {
+    background: var(--ok-bg);
+    color: var(--ok);
+    border-color: var(--ok);
+  }
+
+  .seg-group {
+    display: inline-flex;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 2px;
+    gap: 2px;
+  }
+
+  .seg-btn {
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 5px 10px;
+    border-radius: 8px;
+  }
+
+  .seg-btn.active {
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px;
+    margin-bottom: 12px;
+  }
+
+  .card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+  }
+
+  .card-title {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+  }
+
+  .sync-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    margin-bottom: 12px;
+    border: 1px solid transparent;
+  }
+
+  .sync-banner.ok {
+    background: var(--ok-bg);
+    border-color: rgba(52, 211, 153, 0.35);
+  }
+
+  .sync-banner.warn {
+    background: var(--warn-bg);
+    border-color: rgba(251, 191, 36, 0.4);
+  }
+
+  .sync-banner.err {
+    background: var(--err-bg);
+    border-color: rgba(248, 113, 113, 0.4);
+  }
+
+  .sync-banner.neutral {
+    background: var(--neutral-bg);
+    border-color: var(--border);
+  }
+
+  .sync-label {
+    font-size: 15px;
+    font-weight: 700;
+  }
+
+  .sync-desc {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: var(--neutral-bg);
+    color: var(--text);
+    white-space: nowrap;
+  }
+
+  .pill.on {
+    background: var(--ok-bg);
+    color: var(--ok);
+  }
+
+  .pill.off {
+    background: var(--neutral-bg);
+    color: var(--muted);
+  }
+
+  .pill.warn {
+    background: var(--warn-bg);
+    color: var(--warn);
+  }
+
+  .pill.err {
+    background: var(--err-bg);
+    color: var(--err);
+  }
+
+  .pill.info {
+    background: var(--info-bg);
+    color: var(--info);
+  }
+
+  .tri-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  @media (min-width: 480px) {
+    .kpi-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .stat-tile {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px;
+    min-width: 0;
+  }
+
+  .stat-tile .label {
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 3px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .stat-tile .value {
+    font-family: var(--mono);
+    font-size: 17px;
+    font-weight: 700;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .stat-tile .value.ok { color: var(--ok); }
+  .stat-tile .value.warn { color: var(--warn); }
+  .stat-tile .value.err { color: var(--err); }
+  .stat-tile .value.info { color: var(--info); }
+
+  .stat-tile .sub {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 2px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .bar-section {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin-bottom: 12px;
+  }
+
+  .bar-section-title {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--muted);
+    margin-bottom: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .bar-row {
+    margin-bottom: 8px;
+  }
+
+  .bar-row:last-child {
+    margin-bottom: 0;
+  }
+
+  .bar-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    margin-bottom: 3px;
+  }
+
+  .bar-meta .bar-val {
+    font-family: var(--mono);
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .bar-track {
+    height: 7px;
+    border-radius: 999px;
+    background: var(--neutral-bg);
+    overflow: hidden;
+  }
+
+  .bar-fill {
+    height: 100%;
+    border-radius: 999px;
+    transition: width 0.25s ease;
+  }
+
+  .health-strip {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .health-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 8px 10px;
+    font-size: 12px;
+  }
+
+  .health-name {
+    color: var(--muted);
+    font-weight: 600;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .force-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin-bottom: 12px;
+  }
+
+  .force-row.active {
+    border-color: var(--ok);
+    background: var(--ok-bg);
+  }
+
+  .force-info {
+    min-width: 0;
+    flex: 1;
+  }
+
+  .force-title-line {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 2px;
+  }
+
+  .force-title {
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .force-desc {
+    font-size: 11.5px;
+    color: var(--muted);
+    line-height: 1.35;
+  }
+
+  .switch-btn {
+    position: relative;
+    flex: 0 0 auto;
+    width: 48px;
+    height: 28px;
+    padding: 0;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--neutral-bg);
+    transition: background 0.18s ease, border-color 0.18s ease;
+  }
+
+  .switch-btn::after {
+    content: "";
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--text);
+    transition: transform 0.18s ease, background 0.18s ease;
+  }
+
+  .switch-btn.on {
+    background: var(--ok);
+    border-color: var(--ok);
+  }
+
+  .switch-btn.on::after {
+    transform: translateX(20px);
+    background: #0b2412;
+  }
+
+  .primary-path-box {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin-bottom: 12px;
+  }
+
+  .primary-path-label {
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 3px;
+  }
+
+  .mono-path {
+    font-family: var(--mono);
+    font-size: 12px;
+    word-break: break-all;
+    color: var(--text);
+  }
+
+  .btn-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .btn-row button {
+    flex: 1 1 auto;
+    min-width: 110px;
+  }
+
+  .group-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--accent);
+    margin: 12px 0 6px;
+  }
+
+  .group-label:first-child {
+    margin-top: 0;
+  }
+
+  .kv-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .kv-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 9px 10px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+  }
+
+  .kv-key {
+    min-width: 0;
+    flex: 1;
+  }
+
+  .kv-name {
+    font-family: var(--mono);
+    font-size: 12.5px;
+    font-weight: 600;
+    word-break: break-all;
+  }
+
+  .kv-subpath {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+    word-break: break-all;
+    margin-top: 2px;
+  }
+
+  .event-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 10px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    font-size: 12px;
+  }
+
+  .event-left {
+    min-width: 0;
+    flex: 1;
+  }
+
+  .event-trigger {
+    font-family: var(--mono);
+    font-weight: 600;
+    font-size: 12px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .event-time {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  .event-right {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  .log-box {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px;
+    font-family: var(--mono);
+    font-size: 11px;
+    line-height: 1.5;
+    max-height: 200px;
+    overflow-y: auto;
+    white-space: pre-wrap;
+    word-break: break-word;
+    color: var(--muted);
+  }
+
+  .notice {
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: var(--warn-bg);
+    color: var(--warn);
+    font-size: 12px;
+    margin-bottom: 12px;
+    display: none;
+  }
+
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(20px + var(--inset-bottom));
+    transform: translateX(-50%) translateY(20px);
+    background: var(--text);
+    color: var(--bg);
+    padding: 9px 16px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    z-index: 99;
+    max-width: 90vw;
+    text-align: center;
+  }
+
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  .empty-state {
+    font-size: 12px;
+    color: var(--muted);
+    padding: 8px 2px;
+  }
+</style>
+</head>
+<body>
+  <header>
+    <div class="title-block">
+      <h1>Touch Sensitivity Inspector</h1>
+      <div class="subtitle" id="headerMeta">Pixel 11 Pro Fold (yogi) &middot; Root FS Monitor</div>
+    </div>
+    <div class="header-controls">
+      <button id="btnAuto" type="button">Auto: Off</button>
+      <button id="btnRefresh" class="primary" type="button">Refresh</button>
+    </div>
+  </header>
+
+  <div id="envNotice" class="notice"></div>
+
+  <section class="card">
+    <div class="card-header">
+      <h2 class="card-title">Cover Display Sync Status</h2>
+      <span class="pill" id="lastRefresh">--:--:--</span>
+    </div>
+
+    <div id="syncBanner" class="sync-banner neutral">
+      <div>
+        <div class="sync-label" id="syncTitle">Loading...</div>
+        <div class="sync-desc" id="syncDesc">Reading root filesystem touch sensitivity state...</div>
+      </div>
+      <span class="pill" id="syncBadge">...</span>
+    </div>
+
+    <div class="tri-grid">
+      <div class="stat-tile">
+        <div class="label">Driver (gti.1)</div>
+        <div class="value" id="valDriver">--</div>
+        <div class="sub" id="valDriverRaw"></div>
+      </div>
+      <div class="stat-tile">
+        <div class="label">Vendor Prop</div>
+        <div class="value" id="valProp">--</div>
+      </div>
+      <div class="stat-tile">
+        <div class="label">Secure Setting</div>
+        <div class="value" id="valSetting">--</div>
+      </div>
+    </div>
+
+    <div id="forceOnRow" class="force-row">
+      <div class="force-info">
+        <div class="force-title-line">
+          <span class="force-title">Always Force ON</span>
+          <span class="pill off" id="forceOnBadge">FOLLOW SETTINGS</span>
+        </div>
+        <div class="force-desc">Locks gti.1 to 1 across boot, wake, fold, and unlogged resets even if Settings or vendor prop is off/unset.</div>
+      </div>
+      <button id="btnForceToggle" class="switch-btn" type="button" role="switch" aria-checked="false" aria-label="Toggle Always Force ON"></button>
+    </div>
+
+    <div class="primary-path-box">
+      <div class="primary-path-label">Primary Cover Display Sysfs Node</div>
+      <div class="mono-path" id="primaryPath">/sys/devices/virtual/goog_touch_interface/gti.1/screen_protector_mode_enabled</div>
+    </div>
+
+    <div class="btn-row">
+      <button id="btnApply1" class="primary" type="button">Write 1 (Force ON)</button>
+      <button id="btnApply0" type="button">Write 0 (Test Reset)</button>
+      <button id="btnRestart" type="button">Restart Daemon</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-header">
+      <h2 class="card-title">Fix Statistics &amp; Telemetry</h2>
+      <div class="seg-group" role="tablist" aria-label="Statistics Scope">
+        <button id="scopeSession" class="seg-btn active" type="button">This Boot</button>
+        <button id="scopeLifetime" class="seg-btn" type="button">Lifetime</button>
+      </div>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="stat-tile">
+        <div class="label">Resets Caught (0&rarr;1)</div>
+        <div class="value ok" id="kpiResets">0</div>
+        <div class="sub" id="kpiResetRate">0% of applies</div>
+      </div>
+      <div class="stat-tile">
+        <div class="label">Total Re-Applies</div>
+        <div class="value info" id="kpiApplies">0</div>
+        <div class="sub" id="kpiRate">-- / hr</div>
+      </div>
+      <div class="stat-tile">
+        <div class="label">Bursts Coalesced</div>
+        <div class="value" id="kpiCoalesced">0</div>
+        <div class="sub">duplicate triggers saved</div>
+      </div>
+      <div class="stat-tile">
+        <div class="label">Late Settle Saves</div>
+        <div class="value" id="kpiSettle">0</div>
+        <div class="sub">Pass-2/3 catches</div>
+      </div>
+      <div class="stat-tile">
+        <div class="label">Daemon Uptime</div>
+        <div class="value" id="kpiUptime">--</div>
+        <div class="sub" id="kpiSinceLast">last fix: never</div>
+      </div>
+      <div class="stat-tile">
+        <div class="label">Footprint (RSS / CPU)</div>
+        <div class="value" id="kpiFootprint">--</div>
+        <div class="sub" id="kpiBoots">lifetime starts: 0</div>
+      </div>
+    </div>
+
+    <div class="bar-section">
+      <div class="bar-section-title">
+        <span>Trigger Source Breakdown</span>
+        <span id="triggerTotalLabel">0 triggers</span>
+      </div>
+      <div id="triggerBars"></div>
+    </div>
+
+    <div class="health-strip">
+      <div class="health-item">
+        <span class="health-name">logcat Watcher</span>
+        <span class="pill" id="healthLogcat">--</span>
+      </div>
+      <div class="health-item">
+        <span class="health-name">kmsg Watcher</span>
+        <span class="pill" id="healthKmsg">--</span>
+      </div>
+      <div class="health-item">
+        <span class="health-name">Drift Guard</span>
+        <span class="pill" id="healthGuard">--</span>
+      </div>
+      <div class="health-item">
+        <span class="health-name">Write Failures</span>
+        <span class="pill" id="healthFailures">0</span>
+      </div>
+      <div class="health-item">
+        <span class="health-name">Skipped (Toggle Off)</span>
+        <span class="pill" id="healthSkipped">0</span>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button id="btnResetSession" class="subtle" type="button">Reset Boot Stats</button>
+      <button id="btnResetAll" class="danger-subtle" type="button">Reset Lifetime Stats</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-header">
+      <h2 class="card-title">Recent Recovery Events</h2>
+      <span class="pill" id="eventCount">0 events</span>
+    </div>
+    <div id="eventContainer" class="kv-list">
+      <div class="empty-state">No transitions recorded yet this boot.</div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-header">
+      <h2 class="card-title">Root Filesystem Sysfs Nodes</h2>
+      <span class="pill" id="sysfsCount">0 nodes</span>
+    </div>
+    <div id="sysfsContainer" class="kv-list">
+      <div class="empty-state">Scanning /sys/devices/virtual/goog_touch_interface/...</div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-header">
+      <h2 class="card-title">Android Properties &amp; Settings</h2>
+      <span class="pill" id="androidCount">0 entries</span>
+    </div>
+    <div id="androidContainer" class="kv-list">
+      <div class="empty-state">Reading system properties and secure settings...</div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-header">
+      <h2 class="card-title">Daemon &amp; Raw Log</h2>
+      <span class="pill" id="daemonBadge">CHECKING</span>
+    </div>
+    <div class="primary-path-box">
+      <div class="primary-path-label">Daemon PID &amp; Last Applied</div>
+      <div class="mono-path" id="daemonSummary">pid: -- | last: never</div>
+    </div>
+    <div class="log-box" id="logBox">Waiting for daemon log...</div>
+  </section>
+
+  <div id="toast" class="toast"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  var DEFAULT_MODDIR = "/data/adb/modules/yogi_touch_sensitivity_fix";
+  var cbSeq = 0;
+  var autoTimer = null;
+  var autoEnabled = false;
+  var busy = false;
+  var toastTimer = null;
+  var statsScope = "session";
+  var lastData = null;
+
+  function resolveModuleDir() {
+    try {
+      if (window.ksu && typeof window.ksu.moduleInfo === "function") {
+        var raw = window.ksu.moduleInfo();
+        if (raw) {
+          var info = JSON.parse(raw);
+          if (info && info.moduleDir) {
+            return info.moduleDir;
+          }
+        }
+      }
+    } catch (_) {}
+    return DEFAULT_MODDIR;
+  }
+
+  var MODDIR = resolveModuleDir();
+  var DAEMON_CMD = "sh " + MODDIR + "/bin/touch_fix_daemon.sh";
+
+  function showToast(msg) {
+    try {
+      if (window.ksu && typeof window.ksu.toast === "function") {
+        window.ksu.toast(msg);
+      }
+    } catch (_) {}
+    var el = document.getElementById("toast");
+    el.textContent = msg;
+    el.classList.add("show");
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () {
+      el.classList.remove("show");
+    }, 2200);
+  }
+
+  function showErrorBanner(msg) {
+    var notice = document.getElementById("envNotice");
+    if (!notice) return;
+    notice.textContent = msg;
+    notice.style.display = "block";
+  }
+
+  window.onerror = function (message, source, lineno) {
+    showErrorBanner("WebUI JS error (line " + lineno + "): " + message);
+  };
+
+  window.addEventListener("unhandledrejection", function (ev) {
+    var reason = ev && ev.reason ? (ev.reason.message || String(ev.reason)) : "unknown";
+    showErrorBanner("WebUI error: " + reason);
+  });
+
+  function ksuExec(command) {
+    return new Promise(function (resolve, reject) {
+      if (!window.ksu || typeof window.ksu.exec !== "function") {
+        reject(new Error("BakaSU / KernelSU WebUI bridge (window.ksu) not detected."));
+        return;
+      }
+
+      var cbName = "yogi_cb_" + Date.now() + "_" + (++cbSeq);
+      var settled = false;
+      var timer = setTimeout(function () {
+        if (settled) return;
+        settled = true;
+        try { delete window[cbName]; } catch (_) { window[cbName] = undefined; }
+        reject(new Error("Timed out waiting for ksu.exec callback."));
+      }, 10000);
+
+      function finish(res, err) {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        try { delete window[cbName]; } catch (_) { window[cbName] = undefined; }
+        if (err) reject(err);
+        else resolve(res);
+      }
+
+      window[cbName] = function (errno, stdout, stderr) {
+        finish({
+          errno: Number(errno) || 0,
+          stdout: stdout == null ? "" : String(stdout),
+          stderr: stderr == null ? "" : String(stderr)
+        }, null);
+      };
+
+      // Try standard KernelSU/BakaSU 3-arg async exec(cmd, optionsJson, callbackName)
+      try {
+        var ret = window.ksu.exec(command, "{}", cbName);
+        if (typeof ret === "string" && ret.length > 0 && !settled) {
+          finish({ errno: 0, stdout: ret, stderr: "" }, null);
+        }
+        return;
+      } catch (_) {}
+
+      // Fallback: 2-arg async exec(cmd, callbackName)
+      try {
+        var ret2 = window.ksu.exec(command, cbName);
+        if (typeof ret2 === "string" && ret2.length > 0 && !settled) {
+          finish({ errno: 0, stdout: ret2, stderr: "" }, null);
+        }
+        return;
+      } catch (_) {}
+
+      // Fallback: 1-arg synchronous exec(cmd)
+      try {
+        var out = window.ksu.exec(command);
+        finish({ errno: 0, stdout: out == null ? "" : String(out), stderr: "" }, null);
+      } catch (err3) {
+        finish(null, err3);
+      }
+    });
+  }
+
+  function parseInspectOutput(text) {
+    var data = {
+      meta: {},
+      stats: {},
+      props: [],
+      settings: [],
+      sysfs: [],
+      events: [],
+      logs: []
+    };
+    var seenSysfs = {};
+    var lines = String(text || "").split(/\r?\n/);
+    for (var i = 0; i < lines.length; i++) {
+      var line = lines[i];
+      if (!line) continue;
+      var parts = line.split("|");
+      var kind = parts[0];
+      if (kind === "META" && parts.length >= 3) {
+        data.meta[parts[1]] = parts.slice(2).join("|");
+      } else if (kind === "STAT" && parts.length >= 3) {
+        var num = Number(parts[2]);
+        data.stats[parts[1]] = isNaN(num) ? 0 : num;
+      } else if (kind === "PROP" && parts.length >= 3) {
+        data.props.push({ key: parts[1], value: parts.slice(2).join("|") });
+      } else if (kind === "SETTING" && parts.length >= 3) {
+        data.settings.push({ key: parts[1], value: parts.slice(2).join("|") });
+      } else if (kind === "SYSFS" && parts.length >= 4) {
+        var group = parts[1];
+        var path = parts[2];
+        var val = parts.slice(3).join("|");
+        if (group === "primary") continue;
+        if (!seenSysfs[path]) {
+          seenSysfs[path] = true;
+          data.sysfs.push({ group: group, path: path, value: val });
+        }
+      } else if (kind === "EVENT" && parts.length >= 6) {
+        data.events.push({
+          timestamp: parts[1],
+          reason: parts[2],
+          before: parts[3],
+          after: parts[4],
+          outcome: parts[5]
+        });
+      } else if (kind === "LOG" && parts.length >= 2) {
+        data.logs.push(parts.slice(1).join("|"));
+      }
+    }
+
+    if (data.meta.primary_path && !seenSysfs[data.meta.primary_path]) {
+      data.sysfs.unshift({
+        group: "gti.1",
+        path: data.meta.primary_path,
+        value: data.meta.primary_value || "<missing>"
+      });
+    }
+
+    return data;
+  }
+
+  function statNum(stats, key) {
+    var v = stats[key];
+    return typeof v === "number" && !isNaN(v) ? v : 0;
+  }
+
+  function formatDuration(sec) {
+    if (sec < 0 || isNaN(sec)) return "--";
+    if (sec < 60) return sec + "s";
+    var m = Math.floor(sec / 60);
+    var s = sec % 60;
+    if (m < 60) return m + "m " + s + "s";
+    var h = Math.floor(m / 60);
+    var rm = m % 60;
+    if (h < 24) return h + "h " + rm + "m";
+    var d = Math.floor(h / 24);
+    var rh = h % 24;
+    return d + "d " + rh + "h";
+  }
+
+  function formatRss(kb) {
+    if (!kb || kb <= 0) return "0 KB";
+    if (kb < 1024) return kb + " KB";
+    return (kb / 1024).toFixed(1) + " MB";
+  }
+
+  function formatCpu(ticks) {
+    var sec = (ticks || 0) / 100;
+    if (sec < 10) return sec.toFixed(2) + "s";
+    return sec.toFixed(1) + "s";
+  }
+
+  function normalizeGtiVal(val) {
+    var s = String(val == null ? "" : val).trim();
+    var m = s.match(/^result\s*:\s*(.*)$/i);
+    if (m) s = m[1].trim();
+    var low = s.toLowerCase();
+    if (low === "1" || low === "true" || low === "on" || low === "enabled") return "1";
+    if (low === "0" || low === "false" || low === "off" || low === "disabled") return "0";
+    return s;
+  }
+
+  function valuePillClass(val) {
+    var v = normalizeGtiVal(val).toLowerCase();
+    if (v === "1") return "pill on";
+    if (v === "0") return "pill off";
+    if (v === "<missing>" || v === "<unreadable>") return "pill err";
+    if (v === "<unset>" || v === "<empty>" || v === "null") return "pill warn";
+    return "pill";
+  }
+
+  function outcomePill(outcome) {
+    if (outcome === "RESET_FIXED") return { cls: "pill on", label: "RESET FIXED" };
+    if (outcome === "SETTLE_SAVE") return { cls: "pill warn", label: "SETTLE SAVE" };
+    if (outcome === "REASSERTED") return { cls: "pill info", label: "VERIFIED" };
+    if (outcome === "MANUAL_OFF") return { cls: "pill off", label: "TEST RESET" };
+    if (outcome === "FAILED" || outcome === "MISSING") return { cls: "pill err", label: outcome };
+    return { cls: "pill", label: outcome || "EVENT" };
+  }
+
+  function createKvRow(title, subpath, value) {
+    var row = document.createElement("div");
+    row.className = "kv-row";
+
+    var keyWrap = document.createElement("div");
+    keyWrap.className = "kv-key";
+
+    var nameEl = document.createElement("div");
+    nameEl.className = "kv-name";
+    nameEl.textContent = title;
+    keyWrap.appendChild(nameEl);
+
+    if (subpath) {
+      var subEl = document.createElement("div");
+      subEl.className = "kv-subpath";
+      subEl.textContent = subpath;
+      keyWrap.appendChild(subEl);
+    }
+
+    var pill = document.createElement("span");
+    pill.className = valuePillClass(value);
+    pill.textContent = value;
+
+    row.appendChild(keyWrap);
+    row.appendChild(pill);
+    return row;
+  }
+
+  function clearEl(el) {
+    while (el.firstChild) el.removeChild(el.firstChild);
+  }
+
+  function renderStats(data) {
+    var st = data.stats;
+    var pfx = statsScope === "lifetime" ? "lifetime_" : "session_";
+
+    var applies = statNum(st, pfx + "applies");
+    var resets = statNum(st, pfx + "resets_caught");
+    var coalesced = statNum(st, pfx + "coalesced");
+    var settleSaves = statNum(st, pfx + "settle_saves");
+    var failures = statNum(st, pfx + "write_failures");
+    var skippedOff = statNum(st, "session_skipped_off");
+
+    var daemonUp = statNum(st, "daemon_uptime_sec");
+    var sinceLast = typeof st.since_last_apply_sec === "number" ? st.since_last_apply_sec : -1;
+    var rssKb = statNum(st, "rss_kb");
+    var cpuTicks = statNum(st, "cpu_ticks");
+    var lifetimeStarts = statNum(st, "lifetime_starts");
+
+    document.getElementById("kpiResets").textContent = String(resets);
+    var resetPct = applies > 0 ? Math.min(100, Math.round((resets / applies) * 100)) : 0;
+    document.getElementById("kpiResetRate").textContent = applies > 0
+      ? (resetPct + "% needed recovery")
+      : "no recoveries yet";
+
+    document.getElementById("kpiApplies").textContent = String(applies);
+    if (statsScope === "session" && daemonUp >= 60 && applies > 0) {
+      var perHour = (applies / (daemonUp / 3600)).toFixed(1);
+      document.getElementById("kpiRate").textContent = perHour + " / hr this boot";
+    } else if (statsScope === "lifetime") {
+      document.getElementById("kpiRate").textContent = "across " + lifetimeStarts + (lifetimeStarts === 1 ? " start" : " starts");
+    } else {
+      var alreadyOn = statNum(st, "session_already_on");
+      document.getElementById("kpiRate").textContent = alreadyOn + " already on";
+    }
+
+    document.getElementById("kpiCoalesced").textContent = String(coalesced);
+    var settleEl = document.getElementById("kpiSettle");
+    settleEl.textContent = String(settleSaves);
+    settleEl.className = settleSaves > 0 ? "value warn" : "value";
+
+    document.getElementById("kpiUptime").textContent = data.meta.daemon_running === "1"
+      ? formatDuration(daemonUp)
+      : "stopped";
+    document.getElementById("kpiSinceLast").textContent = sinceLast >= 0
+      ? ("last fix: " + formatDuration(sinceLast) + " ago")
+      : "last fix: never";
+
+    document.getElementById("kpiFootprint").textContent = formatRss(rssKb) + " / " + formatCpu(cpuTicks);
+    document.getElementById("kpiBoots").textContent = "lifetime starts: " + lifetimeStarts;
+
+    // Trigger source breakdown bars
+    var triggers = [
+      { label: "Screen Wake (logcat)", count: statNum(st, pfx + "trig_wake"), color: "var(--info)" },
+      { label: "Kernel gti.1 Resume (kmsg)", count: statNum(st, pfx + "trig_kmsg"), color: "var(--ok)" },
+      { label: "Fold Transitions", count: statNum(st, pfx + "trig_fold"), color: "var(--purple)" },
+      { label: "Drift Guard Recovery", count: statNum(st, pfx + "trig_guard"), color: "var(--err)" },
+      { label: "Boot / Startup", count: statNum(st, pfx + "trig_boot"), color: "var(--warn)" },
+      { label: "Manual / WebUI / Action", count: statNum(st, pfx + "trig_manual"), color: "var(--muted)" }
+    ];
+
+    var totalTrig = 0;
+    var maxTrig = 0;
+    for (var i = 0; i < triggers.length; i++) {
+      totalTrig += triggers[i].count;
+      if (triggers[i].count > maxTrig) maxTrig = triggers[i].count;
+    }
+
+    document.getElementById("triggerTotalLabel").textContent = totalTrig + (totalTrig === 1 ? " trigger" : " triggers");
+
+    var barsEl = document.getElementById("triggerBars");
+    clearEl(barsEl);
+    for (var j = 0; j < triggers.length; j++) {
+      var t = triggers[j];
+      var pct = totalTrig > 0 ? Math.round((t.count / totalTrig) * 100) : 0;
+      var widthPct = maxTrig > 0 ? Math.max(t.count > 0 ? 6 : 0, Math.round((t.count / maxTrig) * 100)) : 0;
+
+      var row = document.createElement("div");
+      row.className = "bar-row";
+
+      var meta = document.createElement("div");
+      meta.className = "bar-meta";
+
+      var lbl = document.createElement("span");
+      lbl.textContent = t.label;
+      var val = document.createElement("span");
+      val.className = "bar-val";
+      val.textContent = t.count + " (" + pct + "%)";
+      meta.appendChild(lbl);
+      meta.appendChild(val);
+
+      var track = document.createElement("div");
+      track.className = "bar-track";
+
+      var fill = document.createElement("div");
+      fill.className = "bar-fill";
+      fill.style.width = widthPct + "%";
+      fill.style.background = t.color;
+      track.appendChild(fill);
+
+      row.appendChild(meta);
+      row.appendChild(track);
+      barsEl.appendChild(row);
+    }
+
+    // Watcher & reliability health pills
+    var logcatAlive = statNum(st, "logcat_alive") === 1;
+    var kmsgAlive = statNum(st, "kmsg_alive") === 1;
+    var guardAlive = statNum(st, "guard_alive") === 1;
+    var logcatRestarts = statNum(st, "logcat_restarts");
+    var kmsgRestarts = statNum(st, "kmsg_restarts");
+
+    var hLog = document.getElementById("healthLogcat");
+    hLog.className = logcatAlive ? "pill on" : "pill err";
+    hLog.textContent = logcatAlive ? (logcatRestarts > 0 ? "ON (" + logcatRestarts + "r)" : "ONLINE") : "OFFLINE";
+
+    var hKmsg = document.getElementById("healthKmsg");
+    hKmsg.className = kmsgAlive ? "pill on" : "pill warn";
+    hKmsg.textContent = kmsgAlive ? (kmsgRestarts > 0 ? "ON (" + kmsgRestarts + "r)" : "ONLINE") : "OFFLINE";
+
+    var hGuard = document.getElementById("healthGuard");
+    hGuard.className = guardAlive ? "pill on" : "pill warn";
+    hGuard.textContent = guardAlive ? "ONLINE" : "OFFLINE";
+
+    var hFail = document.getElementById("healthFailures");
+    hFail.className = failures > 0 ? "pill err" : "pill on";
+    hFail.textContent = String(failures);
+
+    var hSkip = document.getElementById("healthSkipped");
+    hSkip.className = "pill off";
+    hSkip.textContent = String(skippedOff);
+  }
+
+  function renderEvents(events) {
+    var container = document.getElementById("eventContainer");
+    clearEl(container);
+    document.getElementById("eventCount").textContent = events.length + (events.length === 1 ? " event" : " events");
+
+    if (!events || events.length === 0) {
+      var empty = document.createElement("div");
+      empty.className = "empty-state";
+      empty.textContent = "No transitions recorded yet this boot.";
+      container.appendChild(empty);
+      return;
+    }
+
+    // Show newest events first
+    for (var i = events.length - 1; i >= 0; i--) {
+      var ev = events[i];
+      var row = document.createElement("div");
+      row.className = "event-row";
+
+      var left = document.createElement("div");
+      left.className = "event-left";
+
+      var trig = document.createElement("div");
+      trig.className = "event-trigger";
+      trig.textContent = ev.reason;
+      left.appendChild(trig);
+
+      var time = document.createElement("div");
+      time.className = "event-time";
+      time.textContent = ev.timestamp;
+      left.appendChild(time);
+
+      var right = document.createElement("div");
+      right.className = "event-right";
+
+      var trans = document.createElement("span");
+      trans.className = "pill";
+      trans.textContent = normalizeGtiVal(ev.before) + " -> " + normalizeGtiVal(ev.after);
+      right.appendChild(trans);
+
+      var badgeInfo = outcomePill(ev.outcome);
+      var badge = document.createElement("span");
+      badge.className = badgeInfo.cls;
+      badge.textContent = badgeInfo.label;
+      right.appendChild(badge);
+
+      row.appendChild(left);
+      row.appendChild(right);
+      container.appendChild(row);
+    }
+  }
+
+  function render(data) {
+    lastData = data;
+    var m = data.meta;
+    var primaryPath = m.primary_path || "/sys/devices/virtual/goog_touch_interface/gti.1/screen_protector_mode_enabled";
+    var primaryExists = m.primary_exists === "1";
+    var primaryRaw = m.primary_raw || m.primary_value || "<missing>";
+    var primaryNorm = normalizeGtiVal(m.primary_value || primaryRaw);
+    var forceOn = m.force_on === "1";
+    var enabledEff = m.enabled_effective === "1" || forceOn;
+
+    var propPrimary = "<unset>";
+    for (var p = 0; p < data.props.length; p++) {
+      if (data.props[p].key === "persist.vendor.touch_sensitivity_mode") {
+        propPrimary = data.props[p].value;
+        break;
+      }
+    }
+
+    var secPrimary = "<unset>";
+    for (var s = 0; s < data.settings.length; s++) {
+      if (data.settings[s].key === "secure/touch_sensitivity_enabled") {
+        secPrimary = data.settings[s].value;
+        break;
+      }
+    }
+
+    var devLabel = (m.model && m.model !== "unknown") ? m.model : "Pixel 11 Pro Fold";
+    var codename = (m.device && m.device !== "unknown") ? m.device : (m.vendor_device || "yogi");
+    document.getElementById("headerMeta").textContent = devLabel + " (" + codename + ")" + (m.build && m.build !== "unknown" ? " · " + m.build : "");
+    document.getElementById("lastRefresh").textContent = (m.timestamp || "").split(" ").pop() || "now";
+
+    var banner = document.getElementById("syncBanner");
+    var syncTitle = document.getElementById("syncTitle");
+    var syncDesc = document.getElementById("syncDesc");
+    var syncBadge = document.getElementById("syncBadge");
+
+    if (!primaryExists) {
+      banner.className = "sync-banner err";
+      syncTitle.textContent = "Sysfs Node Not Found";
+      syncDesc.textContent = "gti.1 screen_protector_mode_enabled is missing on this kernel/device.";
+      syncBadge.className = "pill err";
+      syncBadge.textContent = "MISSING";
+    } else if (forceOn && primaryNorm === "1") {
+      banner.className = "sync-banner ok";
+      syncTitle.textContent = "Force Always ON — Active";
+      syncDesc.textContent = "Cover display touch driver (gti.1) is locked ON (" + primaryRaw + ") and enforced across wake, fold, reboot, and drift.";
+      syncBadge.className = "pill on";
+      syncBadge.textContent = "FORCED ON";
+    } else if (forceOn && primaryNorm !== "1") {
+      banner.className = "sync-banner warn";
+      syncTitle.textContent = "Out of Sync (Restoring...)";
+      syncDesc.textContent = "Always Force ON is active, but gti.1 currently reads " + primaryRaw + ". Tap Write 1 to restore immediately.";
+      syncBadge.className = "pill warn";
+      syncBadge.textContent = "DESYNC";
+    } else if (!enabledEff) {
+      banner.className = "sync-banner neutral";
+      syncTitle.textContent = "Screen Protector Mode Off";
+      syncDesc.textContent = "Disabled in Android Settings (and Always Force ON is off); daemon is standing by.";
+      syncBadge.className = "pill off";
+      syncBadge.textContent = "OFF";
+    } else if (primaryNorm === "1") {
+      banner.className = "sync-banner ok";
+      syncTitle.textContent = "Driver & Settings In Sync";
+      syncDesc.textContent = "Cover display touch driver (gti.1) has screen protector mode active (" + primaryRaw + ").";
+      syncBadge.className = "pill on";
+      syncBadge.textContent = "ACTIVE";
+    } else {
+      banner.className = "sync-banner warn";
+      syncTitle.textContent = "Out of Sync (Reset Detected)";
+      syncDesc.textContent = "Settings are ON, but gti.1 dropped to " + primaryRaw + ". Tap Write 1 to restore.";
+      syncBadge.className = "pill warn";
+      syncBadge.textContent = "DESYNC";
+    }
+
+    var driverEl = document.getElementById("valDriver");
+    driverEl.textContent = primaryNorm;
+    driverEl.className = primaryNorm === "1" ? "value ok" : (primaryNorm === "0" ? "value warn" : "value");
+    document.getElementById("valDriverRaw").textContent = (primaryRaw && primaryRaw !== primaryNorm) ? primaryRaw : "";
+    document.getElementById("valProp").textContent = propPrimary;
+    document.getElementById("valSetting").textContent = secPrimary;
+    document.getElementById("primaryPath").textContent = primaryPath;
+
+    // Force Always ON switch state
+    var forceRow = document.getElementById("forceOnRow");
+    var forceBadge = document.getElementById("forceOnBadge");
+    var forceBtn = document.getElementById("btnForceToggle");
+    forceRow.classList.toggle("active", forceOn);
+    forceBadge.className = forceOn ? "pill on" : "pill off";
+    forceBadge.textContent = forceOn ? "LOCKED ON" : "FOLLOW SETTINGS";
+    forceBtn.classList.toggle("on", forceOn);
+    forceBtn.setAttribute("aria-checked", forceOn ? "true" : "false");
+
+    // Render Statistics & Recent Events
+    renderStats(data);
+    renderEvents(data.events);
+
+    // Group sysfs nodes with gti.1 (cover) first, then gti.0 (inner), then others
+    var grouped = {};
+    for (var i = 0; i < data.sysfs.length; i++) {
+      var item = data.sysfs[i];
+      if (!grouped[item.group]) grouped[item.group] = [];
+      grouped[item.group].push(item);
+    }
+
+    var groupOrder = Object.keys(grouped).sort(function (a, b) {
+      if (a === "gti.1") return -1;
+      if (b === "gti.1") return 1;
+      if (a === "gti.0") return -1;
+      if (b === "gti.0") return 1;
+      return a.localeCompare(b);
+    });
+
+    var sysfsContainer = document.getElementById("sysfsContainer");
+    clearEl(sysfsContainer);
+    document.getElementById("sysfsCount").textContent = data.sysfs.length + (data.sysfs.length === 1 ? " node" : " nodes");
+
+    if (groupOrder.length === 0) {
+      var emptySysfs = document.createElement("div");
+      emptySysfs.className = "empty-state";
+      emptySysfs.textContent = "No readable GTI touch sysfs nodes found.";
+      sysfsContainer.appendChild(emptySysfs);
+    } else {
+      for (var g = 0; g < groupOrder.length; g++) {
+        var gName = groupOrder[g];
+        var label = document.createElement("div");
+        label.className = "group-label";
+        if (gName === "gti.1") {
+          label.textContent = "Cover Display (gti.1 — Primary Fix Target)";
+        } else if (gName === "gti.0") {
+          label.textContent = "Inner Display (gti.0)";
+        } else {
+          label.textContent = "Touch Interface (" + gName + ")";
+        }
+        sysfsContainer.appendChild(label);
+
+        var items = grouped[gName].slice().sort(function (a, b) {
+          if (a.path.indexOf("screen_protector_mode_enabled") !== -1) return -1;
+          if (b.path.indexOf("screen_protector_mode_enabled") !== -1) return 1;
+          return a.path.localeCompare(b.path);
+        });
+        for (var j = 0; j < items.length; j++) {
+          var attrName = items[j].path.split("/").pop();
+          sysfsContainer.appendChild(createKvRow(attrName, items[j].path, items[j].value));
+        }
+      }
+    }
+
+    // Android Props & Settings
+    var androidContainer = document.getElementById("androidContainer");
+    clearEl(androidContainer);
+    var totalAndroid = data.props.length + data.settings.length;
+    document.getElementById("androidCount").textContent = totalAndroid + (totalAndroid === 1 ? " entry" : " entries");
+
+    if (data.props.length > 0) {
+      var propLabel = document.createElement("div");
+      propLabel.className = "group-label";
+      propLabel.textContent = "System Properties (getprop)";
+      androidContainer.appendChild(propLabel);
+      for (var pi = 0; pi < data.props.length; pi++) {
+        androidContainer.appendChild(createKvRow(data.props[pi].key, null, data.props[pi].value));
+      }
+    }
+
+    if (data.settings.length > 0) {
+      var setLabel = document.createElement("div");
+      setLabel.className = "group-label";
+      setLabel.textContent = "Settings Provider (settings get)";
+      androidContainer.appendChild(setLabel);
+      for (var si = 0; si < data.settings.length; si++) {
+        androidContainer.appendChild(createKvRow(data.settings[si].key, null, data.settings[si].value));
+      }
+    }
+
+    if (totalAndroid === 0) {
+      var emptyAndroid = document.createElement("div");
+      emptyAndroid.className = "empty-state";
+      emptyAndroid.textContent = "No touch sensitivity properties or settings returned.";
+      androidContainer.appendChild(emptyAndroid);
+    }
+
+    // Daemon & Raw Log
+    var running = m.daemon_running === "1";
+    var dBadge = document.getElementById("daemonBadge");
+    dBadge.className = running ? "pill on" : "pill err";
+    dBadge.textContent = running ? "RUNNING" : "STOPPED";
+    document.getElementById("daemonSummary").textContent =
+      "pid: " + (running && m.daemon_pid ? m.daemon_pid : "stopped") +
+      " | mode: " + (forceOn ? "force-on" : "follow-settings") +
+      " | last: " + (m.last_applied || "never");
+
+    var logBox = document.getElementById("logBox");
+    logBox.textContent = data.logs.length > 0 ? data.logs.join("\n") : "No daemon log entries yet.";
+    logBox.scrollTop = logBox.scrollHeight;
+  }
+
+  function afterPaint(fn) {
+    if (typeof requestAnimationFrame === "function") {
+      requestAnimationFrame(function () {
+        setTimeout(fn, 0);
+      });
+    } else {
+      setTimeout(fn, 20);
+    }
+  }
+
+  function scheduleAutoTick() {
+    if (autoTimer) {
+      clearTimeout(autoTimer);
+      autoTimer = null;
+    }
+    if (!autoEnabled) return;
+    autoTimer = setTimeout(function () {
+      autoTimer = null;
+      if (!autoEnabled) return;
+      refresh(true, true);
+    }, 2000);
+  }
+
+  function setButtonsDisabled(flag) {
+    document.getElementById("btnRefresh").disabled = flag;
+    document.getElementById("btnForceToggle").disabled = flag;
+    document.getElementById("btnApply1").disabled = flag;
+    document.getElementById("btnApply0").disabled = flag;
+    document.getElementById("btnRestart").disabled = flag;
+    document.getElementById("btnResetSession").disabled = flag;
+    document.getElementById("btnResetAll").disabled = flag;
+  }
+
+  function refresh(silent, fast) {
+    if (busy) return Promise.resolve();
+    busy = true;
+    if (!silent) setButtonsDisabled(true);
+
+    var cmd = DAEMON_CMD + (fast ? " inspect fast" : " inspect");
+    return new Promise(function (resolve) {
+      afterPaint(function () {
+        ksuExec(cmd)
+          .then(function (res) {
+            document.getElementById("envNotice").style.display = "none";
+            if (res.errno !== 0 && !res.stdout) {
+              throw new Error(res.stderr || ("Command failed with exit code " + res.errno));
+            }
+            render(parseInspectOutput(res.stdout));
+          })
+          .catch(function (err) {
+            var notice = document.getElementById("envNotice");
+            notice.textContent = "Unable to query root filesystem: " + (err && err.message ? err.message : String(err)) +
+              " Open this UI from BakaSU / KernelSU Manager on your device.";
+            notice.style.display = "block";
+          })
+          .finally(function () {
+            busy = false;
+            if (!silent) setButtonsDisabled(false);
+            if (autoEnabled) scheduleAutoTick();
+            resolve();
+          });
+      });
+    });
+  }
+
+  function runAction(subcmd, successMsg) {
+    if (busy) return;
+    busy = true;
+    setButtonsDisabled(true);
+    afterPaint(function () {
+      var rendered = false;
+      ksuExec(DAEMON_CMD + " " + subcmd + " inspect")
+        .then(function (res) {
+          if (res.errno !== 0) {
+            showToast(res.stderr.trim() || ("Failed (exit " + res.errno + ")"));
+          } else {
+            showToast(successMsg);
+            if (res.stdout && res.stdout.indexOf("META|") !== -1) {
+              document.getElementById("envNotice").style.display = "none";
+              render(parseInspectOutput(res.stdout));
+              rendered = true;
+            }
+          }
+        })
+        .catch(function (err) {
+          showToast("Error: " + (err && err.message ? err.message : String(err)));
+        })
+        .finally(function () {
+          busy = false;
+          setButtonsDisabled(false);
+          if (!rendered) {
+            refresh(true, true);
+          } else if (autoEnabled) {
+            scheduleAutoTick();
+          }
+        });
+    });
+  }
+
+  function setScope(scope) {
+    statsScope = scope;
+    document.getElementById("scopeSession").classList.toggle("active", scope === "session");
+    document.getElementById("scopeLifetime").classList.toggle("active", scope === "lifetime");
+    if (lastData) renderStats(lastData);
+  }
+
+  function toggleAutoRefresh() {
+    var btn = document.getElementById("btnAuto");
+    if (autoEnabled) {
+      autoEnabled = false;
+      if (autoTimer) {
+        clearTimeout(autoTimer);
+        autoTimer = null;
+      }
+      btn.textContent = "Auto: Off";
+      btn.classList.remove("active-toggle");
+      btn.setAttribute("aria-pressed", "false");
+      showToast("Auto-refresh paused");
+    } else {
+      autoEnabled = true;
+      btn.textContent = "Auto: 2s";
+      btn.classList.add("active-toggle");
+      btn.setAttribute("aria-pressed", "true");
+      showToast("Auto-refreshing every 2s");
+      if (busy) {
+        scheduleAutoTick();
+      } else {
+        refresh(true, true);
+      }
+    }
+  }
+
+  document.getElementById("btnRefresh").addEventListener("click", function () { refresh(false); });
+  document.getElementById("btnAuto").addEventListener("click", toggleAutoRefresh);
+  document.getElementById("scopeSession").addEventListener("click", function () { setScope("session"); });
+  document.getElementById("scopeLifetime").addEventListener("click", function () { setScope("lifetime"); });
+  document.getElementById("btnForceToggle").addEventListener("click", function () {
+    if (busy) return;
+    var curForce = !!(lastData && lastData.meta && lastData.meta.force_on === "1");
+    var nextForce = !curForce;
+    // Update switch visuals immediately before executing root command
+    var forceRow = document.getElementById("forceOnRow");
+    var forceBadge = document.getElementById("forceOnBadge");
+    var forceBtn = document.getElementById("btnForceToggle");
+    forceRow.classList.toggle("active", nextForce);
+    forceBadge.className = nextForce ? "pill on" : "pill off";
+    forceBadge.textContent = nextForce ? "LOCKED ON" : "FOLLOW SETTINGS";
+    forceBtn.classList.toggle("on", nextForce);
+    forceBtn.setAttribute("aria-checked", nextForce ? "true" : "false");
+    if (nextForce) {
+      runAction("force-on 1", "Always Force ON enabled & locked gti.1 to 1");
+    } else {
+      runAction("force-on 0", "Always Force ON disabled (following Android Settings)");
+    }
+  });
+  document.getElementById("btnApply1").addEventListener("click", function () {
+    runAction("set-node 1", "Wrote 1 & locked Always Force ON");
+  });
+  document.getElementById("btnApply0").addEventListener("click", function () {
+    runAction("set-node 0", "Wrote 0 to gti.1 (30s test reset)");
+  });
+  document.getElementById("btnRestart").addEventListener("click", function () {
+    runAction("restart", "Touch sensitivity daemon restarted");
+  });
+  document.getElementById("btnResetSession").addEventListener("click", function () {
+    runAction("reset-stats session", "Reset this-boot statistics");
+  });
+  document.getElementById("btnResetAll").addEventListener("click", function () {
+    runAction("reset-stats all", "Reset all session & lifetime statistics");
+  });
+
+  window.__yogiWebUI = {
+    normalizeGtiVal: normalizeGtiVal,
+    parseInspectOutput: parseInspectOutput,
+    render: render,
+    setScope: setScope,
+    formatDuration: formatDuration,
+    formatRss: formatRss
+  };
+
+  // Defer initial root shell call so WebView completes first paint immediately
+  setTimeout(function () {
+    refresh(false);
+  }, 50);
+})();
+</script>
+</body>
+</html>
