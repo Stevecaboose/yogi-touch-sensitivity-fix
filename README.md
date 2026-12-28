@@ -33,12 +33,13 @@ Tap **Open** (WebUI) on the module card in BakaSU Manager to inspect live root-f
 - **Android Properties & Settings:** shows touch sensitivity system properties (`getprop`) and secure settings (`settings get`).
 - **Live Controls & Logs:** manual **Refresh**, **Auto (2s)** live polling toggle, **Always Force ON** switch, **Write 1 (Force ON)**, **Write 0 (Test Reset)**, **Restart Daemon**, **Reset Boot / Lifetime Stats**, and the live daemon log.
 
-## Installation
+## Installation & In-App Updates
 
-1. Copy `yogi_touch_sensitivity_fix-v1.3.3.zip` to your Pixel 11 Pro Fold.
-2. Open **BakaSU Manager** -> **Modules** -> **Install from storage** -> select the ZIP.
-3. If your BakaSU build supports hot install, the daemon and WebUI activate immediately (otherwise reboot once). Existing lifetime statistics and configuration are preserved across upgrades.
+1. Download `yogi_touch_sensitivity_fix-v1.3.4.zip` from [GitHub Releases](https://github.com/Stevecaboose/yogi-touch-sensitivity-fix/releases/latest) to your Pixel 11 Pro Fold.
+2. Open **BakaSU Manager** (or **KernelSU Manager**) -> **Modules** -> **Install from storage** -> select the ZIP.
+3. If your manager supports hot install, the daemon and WebUI activate immediately (otherwise reboot once). Existing lifetime statistics and configuration are preserved across upgrades.
 4. Ensure **Settings -> Display -> Touch sensitivity -> Screen protector mode** is turned **On**, or enable **Always Force ON** in the module WebUI.
+5. **Future updates:** Starting with `v1.3.4`, `module.prop` includes `updateJson`, so BakaSU / KernelSU Manager automatically detects new GitHub releases and displays the changelog and **Update** button directly on the module card.
 
 ## Verification
 

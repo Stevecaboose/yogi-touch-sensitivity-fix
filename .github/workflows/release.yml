@@ -12,7 +12,7 @@ on:
   workflow_dispatch:
     inputs:
       release_tag:
-        description: "Optional existing or new release tag (e.g. v1.3.2) to attach the built ZIP to"
+        description: "Optional existing or new release tag (e.g. v1.3.4) to attach the built ZIP to"
         required: false
         default: ""
 
@@ -55,14 +55,17 @@ jobs:
           grep -q '^id=' module.prop
           grep -q '^version=' module.prop
           grep -q '^versionCode=' module.prop
+          grep -q '^updateJson=' module.prop
+          python3 -c 'import json; d=json.load(open("update.json")); assert isinstance(d["versionCode"], int) and d["zipUrl"].startswith("https://")'
           echo "All module validation checks passed."
 
-      - name: Package flashable module ZIP
+      - name: Package flashable module ZIP and update.json
         id: pkg
         run: |
           set -euo pipefail
           MOD_ID="$(sed -n 's/^id=//p' module.prop | head -n1 | tr -d '\r\n')"
           MOD_VER="$(sed -n 's/^version=//p' module.prop | head -n1 | tr -d '\r\n')"
+          MOD_CODE="$(sed -n 's/^versionCode=//p' module.prop | head -n1 | tr -d '\r\n')"
 
           if [[ "${GITHUB_REF_TYPE:-}" == "tag" ]]; then
             ZIP_VER="${GITHUB_REF_NAME}"
@@ -76,13 +79,14 @@ jobs:
           ZIP_NAME="${MOD_ID}-${ZIP_VER}.zip"
           ZIP_PATH="dist/${ZIP_NAME}"
           SHA_PATH="${ZIP_PATH}.sha256"
+          UPDATE_JSON_PATH="dist/update.json"
 
-          python3 - "$ZIP_PATH" <<'PY'
-          import os, stat, sys, zipfile
+          python3 - "$ZIP_PATH" "$UPDATE_JSON_PATH" "$ZIP_VER" "$MOD_CODE" "${GITHUB_REPOSITORY}" "$ZIP_NAME" <<'PY'
+          import json, os, stat, sys, zipfile
 
-          out = sys.argv[1]
+          out, update_json_out, ver, code_str, repo, zip_name = sys.argv[1:7]
           exclude_dirs = {".git", ".github", "dist", "stats", "config"}
-          exclude_files = {".gitignore", ".DS_Store"}
+          exclude_files = {".gitignore", ".DS_Store", "update.json", "CHANGELOG.md"}
 
           with zipfile.ZipFile(out, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as zf:
               for root, dirs, files in os.walk("."):
@@ -93,7 +97,6 @@ jobs:
                           continue
                       full = os.path.join(root, fname)
                       rel = os.path.relpath(full, ".")
-                      st = os.stat(full)
                       mode = 0o755 if rel.endswith(".sh") else 0o644
                       zi = zipfile.ZipInfo(rel)
                       zi.compress_type = zipfile.ZIP_DEFLATED
@@ -101,7 +104,17 @@ jobs:
                       with open(full, "rb") as f:
                           zf.writestr(zi, f.read())
 
-          print(f"Created {out}")
+          manifest = {
+              "version": ver,
+              "versionCode": int(code_str),
+              "zipUrl": f"https://github.com/{repo}/releases/download/{ver}/{zip_name}",
+              "changelog": f"https://raw.githubusercontent.com/{repo}/main/CHANGELOG.md",
+          }
+          with open(update_json_out, "w", encoding="utf-8", newline="\n") as f:
+              json.dump(manifest, f, indent=2)
+              f.write("\n")
+
+          print(f"Created {out} and {update_json_out}")
           PY
 
           (cd dist && sha256sum "${ZIP_NAME}" > "${ZIP_NAME}.sha256")
@@ -110,11 +123,15 @@ jobs:
           echo "zip_name=${ZIP_NAME}" >> "$GITHUB_OUTPUT"
           echo "zip_path=${ZIP_PATH}" >> "$GITHUB_OUTPUT"
           echo "sha_path=${SHA_PATH}" >> "$GITHUB_OUTPUT"
+          echo "update_json_path=${UPDATE_JSON_PATH}" >> "$GITHUB_OUTPUT"
           echo "sha256=${SHA256}" >> "$GITHUB_OUTPUT"
           echo "version=${ZIP_VER}" >> "$GITHUB_OUTPUT"
+          echo "version_code=${MOD_CODE}" >> "$GITHUB_OUTPUT"
 
           echo "--- Archive contents ---"
           unzip -l "${ZIP_PATH}"
+          echo "--- Generated update.json ---"
+          cat "${UPDATE_JSON_PATH}"
           echo "SHA-256: ${SHA256}"
 
       - name: Upload workflow build artifact
@@ -124,6 +141,7 @@ jobs:
           path: |
             ${{ steps.pkg.outputs.zip_path }}
             ${{ steps.pkg.outputs.sha_path }}
+            ${{ steps.pkg.outputs.update_json_path }}
           if-no-files-found: error
 
       - name: Publish or update GitHub Release
@@ -135,17 +153,51 @@ jobs:
           TAG="${{ steps.pkg.outputs.version }}"
           ZIP_PATH="${{ steps.pkg.outputs.zip_path }}"
           SHA_PATH="${{ steps.pkg.outputs.sha_path }}"
+          UPDATE_JSON_PATH="${{ steps.pkg.outputs.update_json_path }}"
           ZIP_NAME="${{ steps.pkg.outputs.zip_name }}"
           SHA256="${{ steps.pkg.outputs.sha256 }}"
 
           if gh release view "$TAG" >/dev/null 2>&1; then
             echo "Release $TAG exists; uploading/updating assets..."
-            gh release upload "$TAG" "$ZIP_PATH" "$SHA_PATH" --clobber
+            gh release upload "$TAG" "$ZIP_PATH" "$SHA_PATH" "$UPDATE_JSON_PATH" --clobber
           else
             echo "Creating new release $TAG..."
             NOTES="$(printf 'Automated BakaSU / KernelSU module build for `%s`.\n\n**SHA-256 (`%s`):** `%s`\n' "$TAG" "$ZIP_NAME" "$SHA256")"
-            gh release create "$TAG" "$ZIP_PATH" "$SHA_PATH" \
+            gh release create "$TAG" "$ZIP_PATH" "$SHA_PATH" "$UPDATE_JSON_PATH" \
               --title "${TAG} — Pixel 11 Pro Fold (yogi) Touch Sensitivity Fix" \
               --notes "$NOTES" \
               --generate-notes
+          fi
+
+      - name: Sync update.json on main branch
+        if: startsWith(github.ref, 'refs/tags/v') || (github.event_name == 'workflow_dispatch' && inputs.release_tag != '')
+        run: |
+          set -euo pipefail
+          TAG="${{ steps.pkg.outputs.version }}"
+          NEW_CODE="${{ steps.pkg.outputs.version_code }}"
+          UPDATE_JSON_PATH="${{ steps.pkg.outputs.update_json_path }}"
+
+          git fetch origin main
+          git checkout -B main origin/main
+
+          CUR_CODE=0
+          if [ -f update.json ]; then
+            CUR_CODE="$(python3 -c 'import json; print(int(json.load(open("update.json")).get("versionCode", 0)))' 2>/dev/null || echo 0)"
+          fi
+
+          if [ "$NEW_CODE" -lt "$CUR_CODE" ]; then
+            echo "Skipping update.json sync: release versionCode ($NEW_CODE) < main ($CUR_CODE)"
+            exit 0
+          fi
+
+          cp "$UPDATE_JSON_PATH" update.json
+          if git diff --quiet update.json && git ls-files --error-unmatch update.json >/dev/null 2>&1; then
+            echo "update.json on main is already up to date."
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add update.json
+            git commit -m "chore: update update.json for ${TAG} [skip ci]"
+            git push origin main
+            echo "Synced update.json on main to ${TAG} (versionCode ${NEW_CODE})."
           fi

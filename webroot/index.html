@@ -866,7 +866,7 @@
     <div class="log-box" id="logBox">Waiting for daemon log...</div>
   </section>
 
-  <footer class="app-footer">Pixel 11 Pro Fold Touch Sensitivity Fix v1.3.3 &middot; by Stevecaboose</footer>
+  <footer class="app-footer" id="appFooter">Pixel 11 Pro Fold Touch Sensitivity Fix &middot; by Stevecaboose</footer>
 
   <div id="toast" class="toast"></div>
 
@@ -1519,6 +1519,13 @@
     var logBox = document.getElementById("logBox");
     logBox.textContent = data.logs.length > 0 ? data.logs.join("\n") : "No daemon log entries yet.";
     logBox.scrollTop = logBox.scrollHeight;
+
+    var footerEl = document.getElementById("appFooter");
+    if (footerEl) {
+      var modVer = m.module_version ? (" " + m.module_version) : "";
+      var modAuthor = m.module_author || "Stevecaboose";
+      footerEl.textContent = "Pixel 11 Pro Fold Touch Sensitivity Fix" + modVer + " · by " + modAuthor;
+    }
   }
 
   function afterPaint(fn) {

@@ -1400,10 +1400,24 @@ cmd_inspect() {
         enabled_eff=1
     fi
 
+    local mod_ver="" mod_author="" mp_line=""
+    if [ -r "$MODDIR/module.prop" ]; then
+        while IFS= read -r mp_line; do
+            case "$mp_line" in
+                version=*) mod_ver="${mp_line#version=}" ;;
+                author=*)  mod_author="${mp_line#author=}" ;;
+            esac
+        done < "$MODDIR/module.prop"
+    fi
+    sanitize_into "${mod_ver:-}"; mod_ver="$SAN_OUT"
+    sanitize_into "${mod_author:-Stevecaboose}"; mod_author="$SAN_OUT"
+
     ts="$(now_stamp)"
     sanitize_into "$last_info"; last_info="$SAN_OUT"
 
     printf 'META|timestamp|%s\n' "$ts"
+    printf 'META|module_version|%s\n' "$mod_ver"
+    printf 'META|module_author|%s\n' "$mod_author"
     printf 'META|device|%s\n' "$DEV_META_DEVICE"
     printf 'META|vendor_device|%s\n' "$DEV_META_VDEVICE"
     printf 'META|model|%s\n' "$DEV_META_MODEL"
